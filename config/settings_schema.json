@@ -1550,5 +1550,109 @@
         "default": 8
       }
     ]
+  },
+  {
+    "name": "Christmas & Seasonal Effects",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pp_snow_enabled",
+        "label": "Enable snowfall",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "pp_snow_density",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "Snow density",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "pp_snow_speed",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "Falling speed",
+        "default": 25
+      },
+      {
+        "type": "range",
+        "id": "pp_snow_size",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "Snowflake size",
+        "default": 40
+      },
+      {
+        "type": "range",
+        "id": "pp_snow_opacity",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "label": "Snowflake opacity",
+        "default": 85
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_snow_desktop",
+        "label": "Enable desktop snowfall",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_snow_mobile",
+        "label": "Enable mobile snowfall",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "pp_snow_location",
+        "label": "Display location",
+        "default": "storefront",
+        "options": [
+          {
+            "value": "storefront",
+            "label": "Entire storefront"
+          },
+          {
+            "value": "homepage",
+            "label": "Homepage only"
+          },
+          {
+            "value": "hero",
+            "label": "Hero banner only"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_snow_schedule",
+        "label": "Use automatic seasonal scheduling",
+        "default": true,
+        "info": "Dates are inclusive in Asia/Colombo. The theme editor previews snowfall whenever the master switch is on."
+      },
+      {
+        "type": "text",
+        "id": "pp_snow_start",
+        "label": "Start date",
+        "default": "2026-12-01",
+        "info": "Use YYYY-MM-DD."
+      },
+      {
+        "type": "text",
+        "id": "pp_snow_end",
+        "label": "End date",
+        "default": "2026-12-31",
+        "info": "Use YYYY-MM-DD."
+      }
+    ]
   }
 ]
