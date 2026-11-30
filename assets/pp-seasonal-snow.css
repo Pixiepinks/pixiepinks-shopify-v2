@@ -1,0 +1,23 @@
+.pp-seasonal-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.pp-seasonal-snow[data-pp-seasonal-snow='hero'] {
+  position: absolute;
+}
+
+.pp-seasonal-snow[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-seasonal-snow {
+    display: none;
+  }
+}
