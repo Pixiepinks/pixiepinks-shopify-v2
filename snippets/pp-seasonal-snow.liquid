@@ -1,0 +1,31 @@
+{%- if settings.pp_snow_enabled -%}
+  {%- liquid
+    assign location = settings.pp_snow_location | default: 'storefront'
+    assign account_page = false
+    if template.directory == 'customers' or request.page_type contains 'customers/' or request.page_type == 'checkout'
+      assign account_page = true
+    endif
+  -%}
+  {%- unless account_page -%}
+    {%- if location == 'storefront' or request.page_type == 'index' -%}
+      {{ 'pp-seasonal-snow.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'pp-seasonal-snow.js' | asset_url }}" defer="defer"></script>
+      <canvas
+        class="pp-seasonal-snow"
+        data-pp-seasonal-snow="{{ location | escape }}"
+        data-density="{{ settings.pp_snow_density | default: 40 }}"
+        data-speed="{{ settings.pp_snow_speed | default: 25 }}"
+        data-size="{{ settings.pp_snow_size | default: 40 }}"
+        data-opacity="{{ settings.pp_snow_opacity | default: 85 }}"
+        data-desktop="{{ settings.pp_snow_desktop }}"
+        data-mobile="{{ settings.pp_snow_mobile }}"
+        data-schedule="{{ settings.pp_snow_schedule }}"
+        data-start="{{ settings.pp_snow_start | escape }}"
+        data-end="{{ settings.pp_snow_end | escape }}"
+        data-editor="{{ request.design_mode }}"
+        aria-hidden="true"
+        hidden
+      ></canvas>
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}
