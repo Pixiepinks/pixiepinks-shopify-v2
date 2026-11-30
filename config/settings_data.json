@@ -133,6 +133,10 @@
     "pp_badge_size_mobile": 90,
     "pp_badge_offset_x": 4,
     "pp_badge_offset_y": 4,
+    "pp_snow_enabled": true,
+    "pp_snow_density": 80,
+    "pp_snow_size": 95,
+    "pp_snow_start": "2026-11-30",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
