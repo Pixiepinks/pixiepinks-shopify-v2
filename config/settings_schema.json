@@ -1665,12 +1665,6 @@
         "default": false
       },
       {
-        "type": "checkbox",
-        "id": "pp_nav_hide_widgets",
-        "label": "Hide existing mobile floating chat buttons",
-        "default": true
-      },
-      {
         "type": "color",
         "id": "pp_nav_bg",
         "label": "Background",
@@ -1787,11 +1781,6 @@
         "id": "pp_nav_whatsapp_label",
         "label": "WhatsApp label",
         "default": "WhatsApp"
-      },
-      {
-        "type": "url",
-        "id": "pp_nav_whatsapp_link",
-        "label": "WhatsApp link"
       },
       {
         "type": "image_picker",
