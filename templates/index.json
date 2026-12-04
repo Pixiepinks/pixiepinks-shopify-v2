@@ -31,6 +31,25 @@
             "text_alignment_mobile": "center"
           }
         },
+        "slide_LCycgK": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/PixiePinks_Christmas_Electric_Car_Sale.png",
+            "mobile_image": "shopify://shop_images/Festive_PixiePinks_Toy_Car_Wonderland.png",
+            "heading": "",
+            "heading_size": "h2",
+            "subheading": "",
+            "button_label": "",
+            "link": "shopify://collections/bicycle",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "scheme-a2083f51-7e03-4f19-a3ac-d0affad0e9b8",
+            "text_alignment_mobile": "center"
+          }
+        },
         "slide_itRfHU": {
           "type": "slide",
           "settings": {
@@ -110,6 +129,7 @@
       },
       "block_order": [
         "slide_Ar8U7U",
+        "slide_LCycgK",
         "slide_itRfHU",
         "slide_UP7FkF",
         "slide_eQWR3i",
@@ -121,6 +141,12 @@
         "slider_visual": "dots",
         "auto_rotate": true,
         "change_slides_speed": 5,
+        "pp_transition_duration": 600,
+        "pp_loop": true,
+        "pp_hover_pause": true,
+        "pp_show_arrows": true,
+        "pp_show_pagination": true,
+        "pp_show_play_pause": true,
         "image_behavior": "none",
         "show_text_below": false,
         "accessibility_info": "Slideshow about our brand"
