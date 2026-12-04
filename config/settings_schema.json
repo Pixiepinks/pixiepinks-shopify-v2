@@ -1654,5 +1654,150 @@
         "info": "Use YYYY-MM-DD."
       }
     ]
+  },
+  {
+    "name": "Mobile Bottom Navigation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "pp_nav_enabled",
+        "label": "Enable mobile bottom navigation",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_hide_widgets",
+        "label": "Hide existing mobile floating chat buttons",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "pp_nav_bg",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "pp_nav_text",
+        "label": "Text",
+        "default": "#30323d"
+      },
+      {
+        "type": "color",
+        "id": "pp_nav_active",
+        "label": "Active colour",
+        "default": "#d90067"
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_home",
+        "label": "Show Home",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pp_nav_home_label",
+        "label": "Home label",
+        "default": "Home"
+      },
+      {
+        "type": "url",
+        "id": "pp_nav_home_link",
+        "label": "Home link"
+      },
+      {
+        "type": "image_picker",
+        "id": "pp_nav_home_icon",
+        "label": "Home custom icon"
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_categories",
+        "label": "Show Categories",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pp_nav_categories_label",
+        "label": "Categories label",
+        "default": "Categories"
+      },
+      {
+        "type": "url",
+        "id": "pp_nav_categories_link",
+        "label": "Categories link"
+      },
+      {
+        "type": "image_picker",
+        "id": "pp_nav_categories_icon",
+        "label": "Categories custom icon"
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_offers",
+        "label": "Show Offers",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pp_nav_offers_label",
+        "label": "Offers label",
+        "default": "Offers"
+      },
+      {
+        "type": "url",
+        "id": "pp_nav_offers_link",
+        "label": "Offers link"
+      },
+      {
+        "type": "image_picker",
+        "id": "pp_nav_offers_icon",
+        "label": "Offers custom icon"
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_cart",
+        "label": "Show Cart",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pp_nav_cart_label",
+        "label": "Cart label",
+        "default": "Cart"
+      },
+      {
+        "type": "url",
+        "id": "pp_nav_cart_link",
+        "label": "Cart link"
+      },
+      {
+        "type": "image_picker",
+        "id": "pp_nav_cart_icon",
+        "label": "Cart custom icon"
+      },
+      {
+        "type": "checkbox",
+        "id": "pp_nav_whatsapp",
+        "label": "Show WhatsApp",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "pp_nav_whatsapp_label",
+        "label": "WhatsApp label",
+        "default": "WhatsApp"
+      },
+      {
+        "type": "url",
+        "id": "pp_nav_whatsapp_link",
+        "label": "WhatsApp link"
+      },
+      {
+        "type": "image_picker",
+        "id": "pp_nav_whatsapp_icon",
+        "label": "WhatsApp custom icon"
+      }
+    ]
   }
 ]
