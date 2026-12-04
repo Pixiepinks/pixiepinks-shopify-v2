@@ -9,6 +9,7 @@ document.addEventListener('shopify:block:select', function (event) {
   if (!blockSelectedIsSlide) return;
 
   const parentSlideshowComponent = event.target.closest('slideshow-component');
+  if (parentSlideshowComponent.hasAttribute('data-pp-hero')) return;
   parentSlideshowComponent.pause();
 
   setTimeout(function () {
@@ -22,6 +23,7 @@ document.addEventListener('shopify:block:deselect', function (event) {
   const blockDeselectedIsSlide = event.target.classList.contains('slideshow__slide');
   if (!blockDeselectedIsSlide) return;
   const parentSlideshowComponent = event.target.closest('slideshow-component');
+  if (parentSlideshowComponent.hasAttribute('data-pp-hero')) return;
   if (parentSlideshowComponent.autoplayButtonIsSetToPlay) parentSlideshowComponent.play();
 });
 
