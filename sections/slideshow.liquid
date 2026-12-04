@@ -39,83 +39,17 @@
 
 <slideshow-component
   class="{% if request.page_type == 'index' %}pp-home-hero {% endif %}slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
+  {% if request.page_type == 'index' %}
+    data-pp-hero
+    tabindex="-1"
+    data-loop="{{ section.settings.pp_loop }}"
+    data-hover-pause="{{ section.settings.pp_hover_pause }}"
+    data-transition="{{ section.settings.pp_transition_duration | default: 600 }}"
+  {% endif %}
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
   aria-label="{{ section.settings.accessibility_info | escape }}"
 >
-  {%- if section.settings.auto_rotate and section.blocks.size > 1 -%}
-    <div class="slideshow__controls slideshow__controls--top slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
-      <button
-        type="button"
-        class="slider-button slider-button--prev"
-        name="previous"
-        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
-        aria-controls="Slider-{{ section.id }}"
-      >
-        {% render 'icon-caret' %}
-      </button>
-      <div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
-        {%- if section.settings.slider_visual == 'counter' -%}
-          <span class="slider-counter--current">1</span>
-          <span aria-hidden="true"> / </span>
-          <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-          <span class="slider-counter--total">{{ section.blocks.size }}</span>
-        {%- else -%}
-          <div class="slideshow__control-wrapper">
-            {%- for block in section.blocks -%}
-              <button
-                class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
-                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                aria-controls="Slider-{{ section.id }}"
-              >
-                {%- if section.settings.slider_visual == 'numbers' -%}
-                  {{ forloop.index -}}
-                {%- else -%}
-                  <span class="dot"></span>
-                {%- endif -%}
-              </button>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-      </div>
-      <button
-        type="button"
-        class="slider-button slider-button--next"
-        name="next"
-        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
-        aria-controls="Slider-{{ section.id }}"
-      >
-        {% render 'icon-caret' %}
-      </button>
-
-      {%- if section.settings.auto_rotate -%}
-        <button
-          type="button"
-          class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
-          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
-        >
-          {%- render 'icon-pause' -%}
-          {%- render 'icon-play' -%}
-        </button>
-      {%- endif -%}
-    </div>
-    <noscript>
-      <div class="slider-buttons">
-        <div class="slider-counter">
-          {%- for block in section.blocks -%}
-            <a
-              href="#Slide-{{ section.id }}-{{ forloop.index }}"
-              class="slider-counter__link link"
-              aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-            >
-              {{ forloop.index }}
-            </a>
-          {%- endfor -%}
-        </div>
-      </div>
-    </noscript>
-  {%- endif -%}
-
   <div
     class="slideshow banner banner--{{ section.settings.slide_height }} grid grid--1-col slider slider--everywhere{% if section.settings.show_text_below %} banner--mobile-bottom{% endif %}{% if section.blocks.first.settings.image == blank and section.blocks.first.settings.mobile_image == blank %} slideshow--placeholder{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
     id="Slider-{{ section.id }}"
@@ -176,7 +110,7 @@
             -%}
             {% liquid
               assign image_loading = 'lazy'
-              assign image_priority = 'auto'
+              assign image_priority = 'low'
               if forloop.first and request.page_type == 'index'
                 assign image_loading = 'eager'
                 assign image_priority = 'high'
@@ -184,16 +118,24 @@
             %}
             {% if request.page_type == 'index' %}
               {% assign mobile_image = block.settings.mobile_image | default: desktop_image %}
-              <picture class="pp-hero-picture">
-                <source
-                  media="(max-width: 749px)"
-                  srcset="{{ mobile_image | image_url: width: 375 }} 375w, {{ mobile_image | image_url: width: 550 }} 550w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1080 }} 1080w"
-                  sizes="100vw"
-                  width="{{ mobile_image.width }}"
-                  height="{{ mobile_image.height }}"
-                >
-                {{ desktop_image | image_url: width: 2560 | image_tag: loading: image_loading, fetchpriority: image_priority, height: height, sizes: '100vw', widths: '750, 1100, 1440, 1920, 2560', alt: desktop_image.alt }}
-              </picture>
+              {% capture hero_picture %}
+                <picture class="pp-hero-picture">
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="{{ mobile_image | image_url: width: 375 }} 375w, {{ mobile_image | image_url: width: 550 }} 550w, {{ mobile_image | image_url: width: 750 }} 750w, {{ mobile_image | image_url: width: 1080 }} 1080w"
+                    sizes="100vw"
+                    width="{{ mobile_image.width }}"
+                    height="{{ mobile_image.height }}"
+                  >
+                  {{ desktop_image | image_url: width: 2560 | image_tag: loading: image_loading, fetchpriority: image_priority, height: height, sizes: '100vw', widths: '750, 1100, 1440, 1920, 2560', alt: desktop_image.alt }}
+                </picture>
+              {% endcapture %}
+              {% if forloop.first %}
+                {{ hero_picture }}
+              {% else %}
+                <template data-pp-hero-picture>{{ hero_picture }}</template>
+                <noscript>{{ hero_picture }}</noscript>
+              {% endif %}
             {% else %}
               {{ block.settings.image | image_url: width: 3840 | image_tag: loading: image_loading, height: height, sizes: sizes, widths: widths }}
             {% endif %}
@@ -238,62 +180,88 @@
     {%- endfor -%}
   </div>
 
-  {%- if section.blocks.size > 1 and section.settings.auto_rotate == false -%}
-    <div class="slideshow__controls slider-buttons no-js-hidden{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
-      <button
-        type="button"
-        class="slider-button slider-button--prev"
-        name="previous"
-        aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
-        aria-controls="Slider-{{ section.id }}"
-      >
-        {% render 'icon-caret' %}
-      </button>
-      <div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
-        {%- if section.settings.slider_visual == 'counter' -%}
-          <span class="slider-counter--current">1</span>
-          <span aria-hidden="true"> / </span>
-          <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
-          <span class="slider-counter--total">{{ section.blocks.size }}</span>
-        {%- else -%}
-          <div class="slideshow__control-wrapper">
-            {%- for block in section.blocks -%}
-              <button
-                class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
-                aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
-                aria-controls="Slider-{{ section.id }}"
-              >
-                {%- if section.settings.slider_visual == 'numbers' -%}
-                  {{ forloop.index -}}
-                {%- else -%}
-                  <span class="dot"></span>
-                {%- endif -%}
-              </button>
-            {%- endfor -%}
+  {%- if section.blocks.size > 1 -%}
+    {%- liquid
+      assign show_arrows = true
+      assign show_pagination = true
+      assign show_play_pause = section.settings.auto_rotate
+      if request.page_type == 'index'
+        if section.settings.pp_show_arrows == false
+          assign show_arrows = false
+        endif
+        if section.settings.pp_show_pagination == false
+          assign show_pagination = false
+        endif
+        if section.settings.pp_show_play_pause == false
+          assign show_play_pause = false
+        endif
+      endif
+    -%}
+    {%- if show_arrows or show_pagination or show_play_pause -%}
+      <div class="slideshow__controls slider-buttons no-js-hidden{% if section.settings.auto_rotate %} slideshow__controls--top{% endif %}{% if section.settings.show_text_below %} slideshow__controls--border-radius-mobile{% endif %}">
+        {%- if show_arrows -%}
+          <button
+            type="button"
+            class="slider-button slider-button--prev"
+            name="previous"
+            aria-label="{{ 'sections.slideshow.previous_slideshow' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            {% render 'icon-caret' %}
+          </button>
+        {%- endif -%}
+        {%- if show_pagination -%}
+          <div class="slider-counter slider-counter--{{ section.settings.slider_visual }}{% if section.settings.slider_visual == 'counter' or section.settings.slider_visual == 'numbers' %} caption{% endif %}">
+            {%- if section.settings.slider_visual == 'counter' -%}
+              <span class="slider-counter--current">1</span>
+              <span aria-hidden="true"> / </span>
+              <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+              <span class="slider-counter--total">{{ section.blocks.size }}</span>
+            {%- else -%}
+              <div class="slideshow__control-wrapper">
+                {%- for block in section.blocks -%}
+                  <button
+                    class="slider-counter__link slider-counter__link--{{ section.settings.slider_visual }} link"
+                    aria-label="{{ 'sections.slideshow.load_slide' | t }} {{ forloop.index }} {{ 'general.slider.of' | t }} {{ forloop.length }}"
+                    aria-controls="Slider-{{ section.id }}"
+                  >
+                    {%- if section.settings.slider_visual == 'numbers' -%}
+                      {{ forloop.index -}}
+                    {%- else -%}
+                      <span class="dot"></span>
+                    {%- endif -%}
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
           </div>
         {%- endif -%}
+        {%- if show_arrows -%}
+          <button
+            type="button"
+            class="slider-button slider-button--next"
+            name="next"
+            aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            {% render 'icon-caret' %}
+          </button>
+        {%- endif -%}
+        {%- if show_play_pause -%}
+          <button
+            type="button"
+            class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
+            aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
+            data-play-label="{{ 'sections.slideshow.play_slideshow' | t | escape }}"
+            data-pause-label="{{ 'sections.slideshow.pause_slideshow' | t | escape }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            {%- render 'icon-pause' -%}
+            {%- render 'icon-play' -%}
+          </button>
+        {%- endif -%}
       </div>
-      <button
-        type="button"
-        class="slider-button slider-button--next"
-        name="next"
-        aria-label="{{ 'sections.slideshow.next_slideshow' | t }}"
-        aria-controls="Slider-{{ section.id }}"
-      >
-        {% render 'icon-caret' %}
-      </button>
-
-      {%- if section.settings.auto_rotate -%}
-        <button
-          type="button"
-          class="slideshow__autoplay slider-button no-js-hidden{% if section.settings.auto_rotate == false %} slideshow__autoplay--paused{% endif %}"
-          aria-label="{{ 'sections.slideshow.pause_slideshow' | t }}"
-        >
-          {%- render 'icon-pause' -%}
-          {%- render 'icon-play' -%}
-        </button>
-      {%- endif -%}
-    </div>
+    {%- endif -%}
     <noscript>
       <div class="slider-buttons">
         <div class="slider-counter">
@@ -321,6 +289,7 @@
   "name": "t:sections.slideshow.name",
   "tag": "section",
   "class": "section",
+  "max_blocks": 10,
   "disabled_on": {
     "groups": ["header", "footer"]
   },
@@ -389,17 +358,57 @@
       "type": "checkbox",
       "id": "auto_rotate",
       "label": "t:sections.slideshow.settings.auto_rotate.label",
-      "default": false
+      "default": true
     },
     {
       "type": "range",
       "id": "change_slides_speed",
       "min": 3,
-      "max": 9,
-      "step": 2,
+      "max": 10,
+      "step": 1,
       "unit": "s",
       "label": "t:sections.slideshow.settings.change_slides_speed.label",
       "default": 5
+    },
+    {
+      "type": "range",
+      "id": "pp_transition_duration",
+      "min": 300,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "label": "Transition duration",
+      "default": 600
+    },
+    {
+      "type": "checkbox",
+      "id": "pp_loop",
+      "label": "Enable seamless infinite loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pp_hover_pause",
+      "label": "Pause autoplay on mouse hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pp_show_arrows",
+      "label": "Show navigation arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pp_show_pagination",
+      "label": "Show pagination indicators",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "pp_show_play_pause",
+      "label": "Show play/pause button",
+      "default": true
     },
     {
       "type": "header",
@@ -447,7 +456,6 @@
     {
       "type": "slide",
       "name": "t:sections.slideshow.blocks.slide.name",
-      "limit": 5,
       "settings": [
         {
           "type": "image_picker",

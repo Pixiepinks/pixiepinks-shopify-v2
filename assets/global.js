@@ -613,6 +613,7 @@ customElements.define('deferred-media', DeferredMedia);
 class SliderComponent extends HTMLElement {
   constructor() {
     super();
+    if (this.hasAttribute('data-pp-hero')) return;
     this.slider = this.querySelector('[id^="Slider-"]');
     this.sliderItems = this.querySelectorAll('[id^="Slide-"]');
     this.enableSliderLooping = false;
@@ -714,6 +715,7 @@ customElements.define('slider-component', SliderComponent);
 class SlideshowComponent extends SliderComponent {
   constructor() {
     super();
+    if (this.hasAttribute('data-pp-hero')) return;
     this.sliderControlWrapper = this.querySelector('.slider-buttons');
     this.enableSliderLooping = true;
 
@@ -751,6 +753,14 @@ class SlideshowComponent extends SliderComponent {
     }
 
     if (this.slider.getAttribute('data-autoplay') === 'true') this.setAutoPlay();
+  }
+
+  connectedCallback() {
+    if (this.hasAttribute('data-pp-hero')) this.constructor.connectHomepageHero?.(this);
+  }
+
+  disconnectedCallback() {
+    this.homepageHero?.disconnect();
   }
 
   setAutoPlay() {
