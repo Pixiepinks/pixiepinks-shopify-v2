@@ -1,0 +1,66 @@
+{% liquid
+  assign pp_tabs = 'home,categories,offers,cart,whatsapp' | split: ','
+  assign pp_count = 0
+  for tab in pp_tabs
+    assign key = 'pp_nav_' | append: tab
+    if settings[key]
+      assign pp_count = pp_count | plus: 1
+    endif
+  endfor
+%}
+{% if settings.pp_nav_enabled and pp_count > 0 %}
+<style>
+.pp-bottom-nav { display:none }
+@media(max-width:749px){
+ body:has(.pp-bottom-nav) { padding-bottom:calc(70px + env(safe-area-inset-bottom, 0px)); }
+ .pp-bottom-nav { position:fixed; inset:auto 0 0; z-index:5; display:flex; background:{{ settings.pp_nav_bg }}; color:{{ settings.pp_nav_text }}; box-shadow:0 -2px 12px #0002; padding:4px 0 calc(4px + env(safe-area-inset-bottom, 0px)); min-height:64px; }
+ .pp-bottom-nav a { flex:1 1 0; min-width:0; min-height:56px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:inherit; text-decoration:none; font-size:11px; line-height:1.2; text-align:center; overflow-wrap:anywhere; }
+ .pp-bottom-nav a[aria-current], .pp-bottom-nav a:hover {color:{{ settings.pp_nav_active }}}
+ .pp-bottom-nav a:focus-visible {outline:2px solid currentColor; outline-offset:-3px}
+ .pp-bottom-nav svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ .pp-bottom-nav .pp-nav-whatsapp {color:#12804a}
+ .pp-nav-icon {position:relative;display:flex}
+ .pp-nav-count {position:absolute;top:-4px;right:-10px;background:{{ settings.pp_nav_active }};color:white;border-radius:20px;padding:2px 5px;font-size:10px}
+ {% if settings.pp_nav_hide_widgets %}
+ body:has(.pp-bottom-nav) .ppc-chat-bubble,
+ body:has(.pp-bottom-nav) shopify-inbox,
+ body:has(.pp-bottom-nav) #ShopifyChat,
+ body:has(.pp-bottom-nav) #dondy-widget,
+ body:has(.pp-bottom-nav) #dondy-whatsapp-widget,
+ body:has(.pp-bottom-nav) #dondy-whatsapp-chat-widget {display:none!important}
+ {% endif %}
+}
+</style>
+<nav class="pp-bottom-nav" aria-label="Mobile shopping navigation">
+{% for tab in pp_tabs %}
+ {% assign key = 'pp_nav_' | append: tab %}
+ {% if settings[key] %}
+  {% assign label_key = key | append: '_label' %}
+  {% assign link_key = key | append: '_link' %}
+  {% assign icon_key = key | append: '_icon' %}
+  {% assign active = false %}
+  {% case tab %}
+   {% when 'home' %}{% assign fallback = routes.root_url %}
+   {% when 'categories' %}{% assign fallback = routes.collections_url %}
+   {% when 'offers' %}{% assign fallback = routes.root_url | append: '#pp-mobile-offers' %}
+   {% when 'cart' %}{% assign fallback = routes.cart_url %}
+   {% when 'whatsapp' %}{% assign fallback = 'https://wa.me/94705755777' %}
+  {% endcase %}
+  {% assign url = settings[link_key] | default: fallback %}
+  {% if tab != 'whatsapp' and request.path == url %}{% assign active = true %}{% endif %}
+  <a class="pp-nav-{{ tab }}" href="{{ url | escape }}"{% if active %} aria-current="page"{% endif %}>
+   <span class="pp-nav-icon">
+    {% if settings[icon_key] != blank %}
+      {{ settings[icon_key] | image_url: width: 48 | image_tag: width: 24, height: 24, alt: '' }}
+    {% else %}
+    <svg viewBox="0 0 24 24" aria-hidden="true">{% case tab %}{% when 'home' %}<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z"/>{% when 'categories' %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>{% when 'offers' %}<path d="M3 3h9l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1"/>{% when 'cart' %}<path d="M2 3h3l3 13h12l2-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>{% when 'whatsapp' %}<path d="M20 19a10 10 0 1 0-16-2L3 22l5-1a10 10 0 0 0 12-2Z"/><path d="M8 7c-3 3 3 10 7 10l2-2-3-2-1 1c-2-1-3-2-4-4l1-1-2-2Z"/>{% endcase %}</svg>
+    {% endif %}
+    {% if tab == 'cart' %}<span class="pp-nav-count" aria-live="polite" aria-label="Cart items" {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>{% endif %}
+   </span>
+   <span>{{ settings[label_key] | escape }}</span>
+  </a>
+ {% endif %}
+{% endfor %}
+</nav>
+<script src="{{ 'pp-bottom-nav.js' | asset_url }}" defer></script>
+{% endif %}
